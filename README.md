@@ -116,12 +116,22 @@ Use the template file at urbanmove/.env and replace all placeholder values.
 
 ## Verify Setup
 
-After startup, verify:
-- Health endpoint: GET /health
-- Vehicles endpoint: GET /api/vehicles
-- Dashboard page loads in browser at http://localhost:5000
+With the app running locally, check both endpoints from a second terminal:
 
-If Kafka is unavailable, the app still returns mock vehicles so the UI remains usable.
+```sh
+curl -fsS http://localhost:5000/health
+curl -fsS http://localhost:5000/api/vehicles
+```
+
+Open [the dashboard](http://localhost:5000) in a browser. The app can return mock vehicles when Kafka is unavailable, so a populated map alone cannot confirm live ingestion.
+
+To check ingestion, run the GPS simulator and consumer, then run this query twice in PostgreSQL with time for a batch to arrive between checks:
+
+```sql
+SELECT COUNT(*) FROM gps_events;
+```
+
+An increasing count shows that rows are arriving. If it stays flat, check the simulator output and consumer logs for `urbanmove.gps.events` before debugging the dashboard.
 
 ## API Endpoints
 
