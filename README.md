@@ -1,5 +1,23 @@
 # UrbanMove
 
+## Data engineering architecture
+
+A smart mobility demonstration connecting event ingestion, stream processing, operational storage and dashboard analytics.
+
+```mermaid
+flowchart LR
+ A[GPS simulator] --> B[Kafka] --> C[Stream processor]
+ C --> D[PostgreSQL]
+ C --> E[Redis]
+ C --> F[AWS SNS alerts]
+ D --> G[Flask API]
+ E --> G
+ G --> H[Mobility dashboard]
+```
+
+The AWS setup guide describes deployment options; this does not establish that all cloud resources are currently deployed.
+
+
 <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/65a9d563-61a7-4ec5-990d-50c589601610" />
 
 UrbanMove is a cloud-native smart mobility demo platform that tracks public transit vehicles in near real time.
